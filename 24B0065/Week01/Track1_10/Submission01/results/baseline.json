@@ -1,0 +1,21 @@
+{
+  "model_name": "Qwen/Qwen3-4B-Instruct-2507",
+  "dtype": "bfloat16",
+  "num_parameters": 4022468096,
+  "checkpoint_size_bytes_theoretical": 8044936192,
+  "checkpoint_size_bytes_actual_on_disk": 8044982000,
+  "checkpoint_size_gib_actual": 7.4925,
+  "note": "actual on-disk = sum of .safetensors shard sizes from the original HF repo download; matches theoretical (params*2 bytes) to within 45808 bytes (safetensors header overhead).",
+  "eval": {
+    "benchmark": "mmlu_pro",
+    "split": "test",
+    "category": "math",
+    "limit": 30,
+    "num_correct": 28,
+    "accuracy": 0.9333333333333333,
+    "parse_rate": 1.0,
+    "wall_clock_seconds": 1387,
+    "source_file": "evaluation/results/baseline_week01_math30.json",
+    "note": "Full MMLU-Pro math category (1351 test questions) is infeasible at ~30-90s/example on this GPU (would take >24h); 30-question fixed subset used instead, same subset reused for every future comparison this semester."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model_name": "Qwen/Qwen3-4B-Instruct-2507",
+  "method": "global one-shot unstructured magnitude pruning, attn+mlp linear scope only",
+  "within_scope_sparsity_target": 0.1732,
+  "checkpoint_size_bytes_compressed_on_disk": 7232739423,
+  "checkpoint_size_bytes_baseline_on_disk": 8044982000,
+  "achieved_size_reduction": 0.10096,
+  "target_size_reduction": 0.10,
+  "restored_bf16_checkpoint_size_bytes": 8056409862,
+  "restored_note": "restored dense bf16 model is ~same size as baseline (as expected -- pruning only shrinks the *compressed* checkpoint used for storage/transfer, not the densified model materialized for eval).",
+  "eval": {
+    "benchmark": "mmlu_pro",
+    "split": "test",
+    "category": "math",
+    "limit": 30,
+    "num_correct": 27,
+    "accuracy": 0.9,
+    "parse_rate": 1.0,
+    "wall_clock_seconds": 1591,
+    "source_file": "evaluation/results/pruned_week01_track1_10_math30.json"
+  },
+  "comparison_to_baseline": {
+    "baseline_accuracy": 0.9333333333333333,
+    "pruned_accuracy": 0.9,
+    "accuracy_delta": -0.0333333333333333,
+    "delta_in_examples": "1 additional wrong answer out of 30",
+    "size_reduction": 0.10096
+  }
+}
